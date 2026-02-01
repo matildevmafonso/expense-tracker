@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 1. Core Colors (HSL format for shadcn compatibility) */
+    --background: 0 4 9%;
+    --foreground: 0 0% 98%;
+    
+    /* 2. shadcn UI colors */
+    --card: 240 10% 4%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 201 51% 69%; 
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* 3. The "border-border" fix colors */
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    
+    /* 4. Glassmorphism Helpers */
+    --radius: 1rem;
+    --glass-bg: 0 0% 100%;
+    --glass-border: 0 0% 100%;
+  }
+}
+
+@layer base {
+  /* This ensures every element gets the border color defined above */
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    /* This makes the app feel like a real desktop app (no scrolling if not needed) */
+    overflow-x: hidden; 
+  }
+}
